@@ -63,7 +63,7 @@ jobs:
        ctest --output-on-failure --verbose
        lcov --directory . --capture --ignore-errors inconsistent --output-file coverage.info
        lcov --remove coverage.info '/usr/*' --ignore-errors inconsistent --output-file coverage.info
-       lcov --list --ignore-errors inconsistent coverage.info
+       lcov --ignore-errors inconsistent --list coverage.info
 
     - name: Codecov Upload
       uses: codecov/codecov-action@v5
