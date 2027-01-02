@@ -569,7 +569,7 @@ inline void CmdLine::parse()
             } else {
                 printInfoAboutUnknownArgument(word);
             }
-        } else if (details::isFlag(word)) {
+        } else if (details::isFlag(word) && word.length() > 1) {
             std::vector<ArgIface *> tmpArgs;
             bool failed = false;
 

@@ -179,9 +179,10 @@ protected:
         */
         const String &name) override
     {
-        if (details::isArgument(name) && name.substr(2) == m_name) {
+        // "--" and "-" don't match an argument without name or flag.
+        if (!m_name.empty() && details::isArgument(name) && name.substr(2) == m_name) {
             return this;
-        } else if (details::isFlag(name) && name.substr(1) == m_flag) {
+        } else if (!m_flag.empty() && details::isFlag(name) && name.substr(1) == m_flag) {
             return this;
         } else {
             return nullptr;
