@@ -314,3 +314,54 @@ TEST_CASE("TestWrongPositionalArgument")
 
     REQUIRE(false);
 }
+
+TEST_CASE("TestDashAsValue")
+{
+    const int argc = 4;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("--output"), SL("-"), SL("--input=-")};
+
+    CmdLine cmd(argc, argv);
+
+    Arg output(String(SL("output")), true);
+    Arg input(String(SL("input")), true);
+
+    cmd.addArg(output);
+    cmd.addArg(input);
+
+    cmd.parse();
+
+    REQUIRE(output.value() == SL("-"));
+    REQUIRE(input.value() == SL("-"));
+}
+
+TEST_CASE("TestDoubleDashIsNotFlag")
+{
+    const int argc = 3;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("--"), SL("-v")};
+
+    CmdLine cmd(argc, argv, CmdLine::HandlePositionalArguments);
+
+    Arg verbose(SL('v'));
+
+    cmd.addArg(verbose);
+
+    cmd.parse();
+
+    REQUIRE(verbose.isDefined() == false);
+    REQUIRE(cmd.positional().size() == 1);
+    REQUIRE(cmd.positional().at(0) == argv[2]);
+}
+
+TEST_CASE("TestDashIsPositional")
+{
+    const int argc = 3;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("-"), SL("something")};
+
+    CmdLine cmd(argc, argv, CmdLine::HandlePositionalArguments);
+
+    cmd.parse();
+
+    REQUIRE(cmd.positional().size() == 2);
+    REQUIRE(cmd.positional().at(0) == argv[1]);
+    REQUIRE(cmd.positional().at(1) == argv[2]);
+}
