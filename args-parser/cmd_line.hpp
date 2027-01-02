@@ -412,6 +412,7 @@ public:
         m_command = nullptr;
         m_currCommand = nullptr;
         m_prevCommand.clear();
+        m_positional.clear();
     }
 
 private:

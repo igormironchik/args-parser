@@ -286,3 +286,44 @@ TEST_CASE("TestStuff")
     REQUIRE(multi.values().size() == 1);
     REQUIRE(multi.values().front() == SL("2"));
 }
+
+TEST_CASE("TestCountIsResetOnSecondParse")
+{
+    const int argc = 3;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("-vv"), SL("-v")};
+
+    CmdLine cmd;
+
+    MultiArg verbose(SL('v'));
+
+    cmd.addArg(verbose);
+
+    cmd.parse(argc, argv);
+
+    REQUIRE(verbose.count() == 3);
+
+    cmd.parse(argc - 1, argv);
+
+    REQUIRE(verbose.count() == 2);
+
+    cmd.clear();
+
+    REQUIRE(verbose.count() == 0);
+}
+
+TEST_CASE("TestPositionalIsResetOnSecondParse")
+{
+    const int argc = 3;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("one"), SL("two")};
+
+    CmdLine cmd(CmdLine::HandlePositionalArguments);
+
+    cmd.parse(argc, argv);
+
+    REQUIRE(cmd.positional().size() == 2);
+
+    cmd.parse(argc - 1, argv);
+
+    REQUIRE(cmd.positional().size() == 1);
+    REQUIRE(cmd.positional().front() == argv[1]);
+}

@@ -124,6 +124,8 @@ public:
         setDefined(false);
 
         m_values.clear();
+
+        m_count = 0;
     }
 
 protected:
