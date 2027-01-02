@@ -506,3 +506,27 @@ TEST_CASE("TestStuff")
 
     REQUIRE(a2.isWithValue());
 }
+
+TEST_CASE("TestSubCommandIsResetOnSecondParse")
+{
+    const int argc = 4;
+    const CHAR *argv[argc] = {SL("program.exe"), SL("submodule"), SL("update"), SL("--init")};
+
+    CmdLine cmd;
+
+    Command submodule(SL("submodule"), ValueOptions::NoValue, true);
+    Command update(SL("update"));
+    Arg init(String(SL("init")));
+
+    update.addArg(init);
+    submodule.addArg(update);
+    cmd.addArg(submodule);
+
+    cmd.parse(argc, argv);
+
+    REQUIRE(update.isDefined());
+    REQUIRE(init.isDefined());
+
+    // Required sub-command is missing.
+    REQUIRE_THROWS_AS(cmd.parse(argc - 2, argv), BaseException);
+}

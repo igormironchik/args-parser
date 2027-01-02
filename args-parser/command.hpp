@@ -233,6 +233,8 @@ public:
 
         m_values.clear();
 
+        m_subCommand = nullptr;
+
         GroupIface::clear();
     }
 
